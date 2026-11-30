@@ -83,7 +83,14 @@
    "channels_total": 179,
    "sources": 347,
    "reordered": 8
+  },
+  {
+   "date": "2026-11-30",
+   "channels_ok": 154,
+   "channels_total": 179,
+   "sources": 347,
+   "reordered": 14
   }
  ],
- "updated": "2026-11-29 19:06"
+ "updated": "2026-11-30 10:28"
 }
