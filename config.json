@@ -354,8 +354,8 @@
       "http://yncbn.ks-cdn.gitv.tv/gitv_live/G_ZHEJIANG-HQ/G_ZHEJIANG-HQ.m3u8",
       "http://ali-m-l.cztv.com:80/channels/lantian/channel001/1080p.m3u8",
       "http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
-      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
-      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?"
+      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?",
+      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8"
      ]
     },
     {
@@ -371,8 +371,8 @@
      "urls": [
       "http://183.237.95.108:9901/tsfile/live/1047_1.m3u8?key=txiptv&playlive=0&authid=0",
       "http://bp-resource-dfl.bestv.cn/155/3/video.m3u8",
-      "http://bp-resource-dfl.bestv.cn/148/3/video.m3u8",
       "http://yncbn.ks-cdn.gitv.tv/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8",
+      "http://bp-resource-dfl.bestv.cn/148/3/video.m3u8",
       "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8",
       "http://dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221225797/index.m3u8"
      ]
@@ -541,7 +541,10 @@
     {
      "name": "CGTN法语",
      "urls": [
-      "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8"
+      "http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8",
+      "http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8",
+      "https://0472.org/hls/cgtnx.m3u8",
+      "https://0472.org/hls/cgtnx.m3u8"
      ]
     },
     {
@@ -621,16 +624,15 @@
      "name": "延边卫视",
      "urls": [
       "http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#",
-      "https://srs.iyb983.cn:443/video/CYS/index.m3u8",
-      "https://srs.iyb983.cn/video/CYS/index.m3u8"
+      "https://srs.iyb983.cn:443/video/CYS/index.m3u8"
      ]
     },
     {
      "name": "新疆卫视",
      "urls": [
-      "http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd;http://218.84.12.186:8001/hls/main/playlist.m3u8zxinjd",
       "http://58.56.162.102:4466/newlive/live/hls/44/live.m3u8",
-      "http://222.71.55.147:9901/tsfile/live/0110_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "http://222.71.55.147:9901/tsfile/live/0110_1.m3u8?key=txiptv&playlive=0&authid=0",
+      "http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd;http://218.84.12.186:8001/hls/main/playlist.m3u8zxinjd"
      ]
     },
     {
@@ -642,10 +644,10 @@
     {
      "name": "浙江卫视",
      "urls": [
-      "http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8",
       "http://ali-m-l.cztv.com:80/channels/lantian/channel001/1080p.m3u8",
-      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
-      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?"
+      "http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8",
+      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?",
+      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8"
      ]
     },
     {
@@ -831,16 +833,18 @@
     {
      "name": "CGTN",
      "urls": [
-      "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8",
-      "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8",
       "http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8",
-      "https://0472.org/hls/cgtnx.m3u8"
+      "https://0472.org/hls/cgtnx.m3u8",
+      "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8"
      ]
     },
     {
      "name": "CGTN法语",
      "urls": [
-      "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8"
+      "http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8",
+      "http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8",
+      "https://0472.org/hls/cgtnx.m3u8",
+      "https://0472.org/hls/cgtnx.m3u8"
      ]
     },
     {
@@ -1069,25 +1073,25 @@
     {
      "name": "山西卫视",
      "urls": [
-      "http://183.11.239.36:808/hls/59/index.m3u8",
-      "http://58.56.162.102:4466/newlive/live/hls/32/live.m3u8"
+      "http://58.56.162.102:4466/newlive/live/hls/32/live.m3u8",
+      "http://183.11.239.36:808/hls/59/index.m3u8"
      ]
     },
     {
      "name": "内蒙古卫视",
      "urls": [
-      "http://222.71.55.147:85/tsfile/live/0109_1.m3u8?key=txiptv&playlive=0&authid=0",
+      "http://183.11.239.36:808/hls/60/index.m3u8",
       "http://222.71.55.147:9901/tsfile/live/0109_1.m3u8?key=txiptv&playlive=0&authid=0",
-      "http://play1-qk.nmtv.cn/live/1769652018126032.m3u8",
-      "http://183.11.239.36:808/hls/60/index.m3u8"
+      "http://222.71.55.147:85/tsfile/live/0109_1.m3u8?key=txiptv&playlive=0&authid=0",
+      "http://play1-qk.nmtv.cn/live/1769652018126032.m3u8"
      ]
     },
     {
      "name": "新疆卫视",
      "urls": [
-      "http://222.71.55.147:85/tsfile/live/0110_1.m3u8?key=txiptv&playlive=0&authid=0",
       "http://58.56.162.102:4466/newlive/live/hls/44/live.m3u8",
-      "http://222.71.55.147:9901/tsfile/live/0110_1.m3u8?key=txiptv&playlive=0&authid=0"
+      "http://222.71.55.147:9901/tsfile/live/0110_1.m3u8?key=txiptv&playlive=0&authid=0",
+      "http://222.71.55.147:85/tsfile/live/0110_1.m3u8?key=txiptv&playlive=0&authid=0"
      ]
     },
     {
@@ -1147,9 +1151,7 @@
     {
      "name": "延边卫视",
      "urls": [
-      "https://srs.iyb983.cn:443/video/CYS/index.m3u8",
-      "https://srs.iyb983.cn/video/CYS/index.m3u8",
-      "http://satellitepull.cnr.cn/live/wxybws/playlist.m3u8"
+      "http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#"
      ]
     },
     {
@@ -1170,15 +1172,15 @@
     {
      "name": "南方卫视",
      "urls": [
-      "http://120.198.95.220:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1",
-      "http://120.237.39.10:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1"
+      "http://120.237.39.10:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1",
+      "http://120.198.95.220:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1"
      ]
     },
     {
      "name": "安多卫视",
      "urls": [
-      "http://39.164.143.66:13994/tsfile/live/1004_1.m3u8?key=txiptv&playlive=1&authid=0",
-      "https://liveout.xntv.tv/a65jur/96iln2.m3u8"
+      "https://liveout.xntv.tv/a65jur/96iln2.m3u8",
+      "http://39.164.143.66:13994/tsfile/live/1004_1.m3u8?key=txiptv&playlive=1&authid=0"
      ]
     },
     {
