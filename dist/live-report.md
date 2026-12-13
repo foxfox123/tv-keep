@@ -1,6 +1,6 @@
 # 直播体检报告
 
-生成时间：2026-12-12 20:39:17
+生成时间：2026-12-13 20:38:27
 
 **35/35 个频道有可用线路**，每台上限 6 条。探测模式：`strict`
 
@@ -8,50 +8,50 @@
 
 | 频道 | 分组 | 候选 | 可用 | 疑点 | 采用 | 最佳速率 | 最佳延迟 | 来自 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CCTV-1 综合 | 央视频道 | 62 | 1 | 59 | 3 | 3374 kbps | 10813 ms | IPTV网关, iptv-org-streams, iptv-org-中国 |
-| CCTV-2 财经 | 央视频道 | 37 | 0 | 34 | 2 | — | — | IPTV网关, szyyds-大合集 |
-| CCTV-3 综艺 | 央视频道 | 40 | 2 | 36 | 4 | 8298 kbps | 5629 ms | IPTV网关, iptv-org-中国, szyyds-大合集, vbskycn-iptv4 |
-| CCTV-4 中文国际 | 央视频道 | 41 | 1 | 37 | 3 | 5296 kbps | 9787 ms | IPTV网关, iptv-org-streams |
-| CCTV-5 体育 | 央视频道 | 40 | 0 | 38 | 2 | — | — | IPTV网关, szyyds-大合集 |
-| CCTV-5+ 体育赛事 | 央视频道 | 33 | 1 | 30 | 3 | 9006 kbps | 14750 ms | IPTV网关, szyyds-大合集 |
-| CCTV-6 电影 | 央视频道 | 36 | 2 | 32 | 4 | 1809 kbps | 15093 ms | IPTV网关, iptv-org-streams, iptv-org-中国, szyyds-大合集 |
-| CCTV-7 国防军事 | 央视频道 | 31 | 0 | 28 | 2 | — | — | IPTV网关, szyyds-大合集 |
-| CCTV-8 电视剧 | 央视频道 | 35 | 0 | 32 | 2 | — | — | IPTV网关, szyyds-大合集 |
-| CCTV-9 纪录 | 央视频道 | 35 | 0 | 33 | 2 | — | — | IPTV网关, iptv-org-中国 |
-| CCTV-10 科教 | 央视频道 | 36 | 0 | 33 | 2 | — | — | IPTV网关, iptv-org-streams |
-| CCTV-11 戏曲 | 央视频道 | 30 | 1 | 27 | 3 | 1607 kbps | 10156 ms | IPTV网关, iptv-org-中国, szyyds-大合集 |
-| CCTV-12 社会与法 | 央视频道 | 34 | 0 | 32 | 2 | — | — | IPTV网关, szyyds-大合集 |
-| CCTV-13 新闻 | 央视频道 | 38 | 3 | 33 | 5 | 3529 kbps | 16302 ms | IPTV网关, iptv-org-中国, szyyds-大合集, vbskycn-iptv4 |
-| CCTV-14 少儿 | 央视频道 | 35 | 1 | 32 | 3 | 1786 kbps | 10056 ms | IPTV网关, iptv-org-中国, szyyds-大合集 |
-| CCTV-15 音乐 | 央视频道 | 34 | 1 | 31 | 3 | 1242 kbps | 11628 ms | IPTV网关, iptv-org-中国, szyyds-大合集 |
-| CCTV-17 农业农村 | 央视频道 | 30 | 1 | 26 | 3 | 3550 kbps | 12052 ms | IPTV网关, iptv-org-中国, szyyds-大合集 |
-| 湖南卫视 | 卫视频道 | 44 | 3 | 39 | 5 | 3194 kbps | 4776 ms | IPTV网关, iptv-org-中国, szyyds-大合集, vbskycn-iptv4 |
-| 浙江卫视 | 卫视频道 | 57 | 6 | 49 | 6 | 4034 kbps | 4938 ms | szyyds-大合集, vbskycn-iptv4, zhoujie218-iptv4, 饭太硬 |
-| 江苏卫视 | 卫视频道 | 52 | 1 | 49 | 3 | 3324 kbps | 4747 ms | IPTV网关, szyyds-大合集 |
-| 东方卫视 | 卫视频道 | 51 | 4 | 45 | 6 | 3890 kbps | 4849 ms | IPTV网关, szyyds-大合集, vbskycn-iptv4, zhoujie218-iptv4 |
-| 北京卫视 | 卫视频道 | 45 | 2 | 41 | 4 | 3701 kbps | 4733 ms | IPTV网关, iptv-org-中国, szyyds-大合集 |
-| 广东卫视 | 卫视频道 | 52 | 1 | 46 | 3 | 3315 kbps | 4788 ms | IPTV网关, szyyds-大合集 |
-| 深圳卫视 | 卫视频道 | 56 | 1 | 53 | 3 | 3338 kbps | 4783 ms | IPTV网关, szyyds-大合集 |
-| 安徽卫视 | 卫视频道 | 39 | 0 | 37 | 2 | — | — | IPTV网关, szyyds-大合集 |
-| 山东卫视 | 卫视频道 | 47 | 1 | 44 | 3 | 3926 kbps | 4858 ms | IPTV网关, szyyds-大合集 |
-| 湖北卫视 | 卫视频道 | 39 | 0 | 37 | 2 | — | — | IPTV网关, szyyds-大合集 |
-| 河南卫视 | 卫视频道 | 33 | 0 | 30 | 2 | — | — | IPTV网关, szyyds-大合集 |
-| 四川卫视 | 卫视频道 | 35 | 1 | 31 | 3 | 3341 kbps | 4935 ms | szyyds-大合集, 饭太硬-高清合集 |
-| 天津卫视 | 卫视频道 | 48 | 0 | 46 | 2 | — | — | IPTV网关, szyyds-大合集 |
-| 重庆卫视 | 卫视频道 | 31 | 0 | 29 | 2 | — | — | IPTV网关, szyyds-大合集 |
-| 黑龙江卫视 | 卫视频道 | 36 | 1 | 33 | 3 | 3563 kbps | 4788 ms | IPTV网关, szyyds-大合集 |
-| 东南卫视 | 卫视频道 | 33 | 1 | 29 | 3 | 3688 kbps | 4775 ms | IPTV网关, szyyds-大合集 |
-| 广东体育 | 地方频道 | 14 | 0 | 13 | 2 | — | — | IPTV网关, szyyds-大合集 |
-| 大湾区卫视 | 地方频道 | 13 | 0 | 12 | 2 | — | — | IPTV网关, szyyds-大合集 |
+| CCTV-1 综合 | 央视频道 | 62 | 1 | 57 | 3 | 1288 kbps | 289 ms | iptv-org-streams, szyyds-大合集 |
+| CCTV-2 财经 | 央视频道 | 37 | 0 | 32 | 2 | — | — | szyyds-大合集 |
+| CCTV-3 综艺 | 央视频道 | 40 | 0 | 36 | 2 | — | — | szyyds-大合集 |
+| CCTV-4 中文国际 | 央视频道 | 41 | 1 | 36 | 3 | 5344 kbps | 2191 ms | iptv-org-streams, szyyds-大合集 |
+| CCTV-5 体育 | 央视频道 | 40 | 0 | 36 | 2 | — | — | szyyds-大合集 |
+| CCTV-5+ 体育赛事 | 央视频道 | 34 | 0 | 31 | 2 | — | — | IPTV网关, szyyds-大合集 |
+| CCTV-6 电影 | 央视频道 | 36 | 0 | 32 | 2 | — | — | szyyds-大合集 |
+| CCTV-7 国防军事 | 央视频道 | 31 | 0 | 27 | 2 | — | — | szyyds-大合集 |
+| CCTV-8 电视剧 | 央视频道 | 35 | 0 | 31 | 2 | — | — | szyyds-大合集 |
+| CCTV-9 纪录 | 央视频道 | 35 | 0 | 31 | 2 | — | — | iptv-org-streams, szyyds-大合集 |
+| CCTV-10 科教 | 央视频道 | 36 | 0 | 32 | 2 | — | — | iptv-org-streams, szyyds-大合集 |
+| CCTV-11 戏曲 | 央视频道 | 30 | 0 | 26 | 2 | — | — | szyyds-大合集 |
+| CCTV-12 社会与法 | 央视频道 | 34 | 0 | 30 | 2 | — | — | szyyds-大合集 |
+| CCTV-13 新闻 | 央视频道 | 39 | 1 | 33 | 3 | 2139 kbps | 255 ms | szyyds-大合集, vbskycn-iptv4 |
+| CCTV-14 少儿 | 央视频道 | 35 | 0 | 31 | 2 | — | — | szyyds-大合集 |
+| CCTV-15 音乐 | 央视频道 | 35 | 0 | 31 | 2 | — | — | szyyds-大合集 |
+| CCTV-17 农业农村 | 央视频道 | 30 | 0 | 27 | 2 | — | — | szyyds-大合集 |
+| 湖南卫视 | 卫视频道 | 44 | 3 | 37 | 5 | 3354 kbps | 259 ms | iptv-org-streams, szyyds-大合集, vbskycn-iptv4 |
+| 浙江卫视 | 卫视频道 | 59 | 5 | 47 | 6 | 3308 kbps | 291 ms | szyyds-大合集, vbskycn-iptv4, zhoujie218-iptv4, 饭太硬 |
+| 江苏卫视 | 卫视频道 | 52 | 1 | 47 | 3 | 3545 kbps | 193 ms | szyyds-大合集 |
+| 东方卫视 | 卫视频道 | 51 | 4 | 43 | 6 | 4858 kbps | 156 ms | szyyds-大合集, vbskycn-iptv4, zhoujie218-iptv4 |
+| 北京卫视 | 卫视频道 | 46 | 1 | 41 | 3 | 3330 kbps | 397 ms | szyyds-大合集 |
+| 广东卫视 | 卫视频道 | 54 | 1 | 44 | 3 | 3338 kbps | 352 ms | szyyds-大合集 |
+| 深圳卫视 | 卫视频道 | 57 | 1 | 52 | 3 | 3333 kbps | 230 ms | szyyds-大合集 |
+| 安徽卫视 | 卫视频道 | 39 | 0 | 35 | 2 | — | — | szyyds-大合集 |
+| 山东卫视 | 卫视频道 | 48 | 1 | 42 | 3 | 3423 kbps | 194 ms | szyyds-大合集, 饭太硬-高清合集 |
+| 湖北卫视 | 卫视频道 | 40 | 0 | 36 | 2 | — | — | szyyds-大合集 |
+| 河南卫视 | 卫视频道 | 33 | 0 | 28 | 2 | — | — | szyyds-大合集, 饭太硬-高清合集 |
+| 四川卫视 | 卫视频道 | 35 | 1 | 30 | 3 | 3338 kbps | 238 ms | szyyds-大合集, 饭太硬-高清合集 |
+| 天津卫视 | 卫视频道 | 49 | 1 | 44 | 3 | 8302 kbps | 2818 ms | szyyds-大合集, zhoujie218-iptv4 |
+| 重庆卫视 | 卫视频道 | 31 | 0 | 27 | 2 | — | — | szyyds-大合集, 饭太硬-高清合集 |
+| 黑龙江卫视 | 卫视频道 | 37 | 1 | 32 | 3 | 3235 kbps | 185 ms | szyyds-大合集 |
+| 东南卫视 | 卫视频道 | 34 | 1 | 28 | 3 | 3326 kbps | 387 ms | szyyds-大合集, 饭太硬-高清合集 |
+| 广东体育 | 地方频道 | 14 | 0 | 9 | 2 | — | — | szyyds-大合集 |
+| 大湾区卫视 | 地方频道 | 13 | 0 | 10 | 2 | — | — | szyyds-大合集 |
 
 ## 订阅源状态
 
 | 源 | 状态 | 条数 | 耗时 | 备注 |
 | --- | --- | --- | --- | --- |
-| iptv-org-中国 | OK | 164 | 850 ms | HTTP 200 |
-| szyyds-大合集 | OK | 6621 | 4863 ms | HTTP 200 |
-| 饭太硬 | OK | 94 | 5080 ms | HTTP 200 |
-| 饭太硬-高清合集 | OK | 189 | 5102 ms | HTTP 200 |
-| iptv-org-streams | OK | 525 | 5112 ms | HTTP 200 |
-| vbskycn-iptv4 | OK | 331 | 5128 ms | HTTP 200 |
-| zhoujie218-iptv4 | OK | 391 | 11143 ms | HTTP 200 |
+| szyyds-大合集 | OK | 6621 | 192 ms | HTTP 200 |
+| 饭太硬-高清合集 | OK | 189 | 862 ms | HTTP 200 |
+| vbskycn-iptv4 | OK | 343 | 1552 ms | HTTP 200 |
+| 饭太硬 | OK | 94 | 1608 ms | HTTP 200 |
+| iptv-org-streams | OK | 525 | 2193 ms | HTTP 200 |
+| zhoujie218-iptv4 | OK | 438 | 2574 ms | HTTP 200 |
+| iptv-org-中国 | OK | 164 | 4434 ms | HTTP 200 |
