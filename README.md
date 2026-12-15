@@ -4,28 +4,40 @@
 不在网络、也不在下载：**站点列表第一位的 `csp_Nostr` 在配套 `spider.jar` 里根本没有
 这个类**，而影视仓 6.2.5 是同步初始化站点，抓不到类就一直卡住。
 
-## 订阅地址
+## 订阅地址（固定，主用）
 
-推荐（国内直连，提交后即时生效）：
+国内直连，CNB 仓库 raw，提交后即时生效：
+
+```
+https://cnb.cool/guogai123/tv/-/git/raw/main/api.json
+```
+
+配置地址写这一个就行。以后源失效了，只需要替换本仓库 `main` 分支上的 `api.json`，
+**所有盒子的订阅地址都不用改**，重开 App 即拉取新配置。
+
+GitHub 备份（国内需走代理）：
 
 ```
 https://gh-proxy.com/https://raw.githubusercontent.com/foxfox123/tv-keep/xs/api.json
 ```
 
-备用：
+> 影视仓「设置 → 配置地址」粘贴上面 CNB 地址即可，盒子端不用做别的改动。
+
+## 配置与 jar 全部自托管
+
+`api.json` 的 `spider` 字段已指向本仓库的：
 
 ```
-https://ghfast.top/https://raw.githubusercontent.com/foxfox123/tv-keep/xs/api.json
-https://cdn.jsdelivr.net/gh/foxfox123/tv-keep@xs/api.json
-https://raw.githubusercontent.com/foxfox123/tv-keep/xs/api.json
+https://cnb.cool/guogai123/tv/-/git/raw/main/spider.jar
 ```
 
-> jsdelivr 走 CDN 缓存，更新可能延迟几小时；前两个走 raw，推送后立刻生效。
-> 影视仓「设置 → 配置地址」粘贴上述任一地址即可，盒子端不用做别的改动。
+不再依赖原作者 `cnb.cool/fish2035/xs`，作者以后换不配套的 jar 也影响不到这边。
+`spider.jar` 锁定版本：`2,044,180` 字节，md5 `74d2bc9c086c0e87eba3e1b17560a55f`，
+与盒子已缓存的 jar 完全一致（jar 内 113 个爬虫主类）。
 
 ## 修了什么
 
-只删掉了 `Nostr推荐` 这一个站点，其余 126 个站点、jar 地址、解析、规则、DoH、
+只删掉了 `Nostr推荐` 这一个站点，其余 126 个站点、解析、规则、DoH、
 播放器参数等**全部原样保留**。
 
 | 检查项 | 原配置 | 修复版 |
@@ -43,36 +55,34 @@ https://raw.githubusercontent.com/foxfox123/tv-keep/xs/api.json
 
 顺带确认首页不会落空：新的首位「豆瓣 • 首页」带 `indexs: 1`，本身就是首页型站点。
 
-## 自检
+## 自检（换配置必做）
 
-作者以后若更新 jar，或你想换另一份配置，跑一次覆盖率检查即可提前发现同类问题：
+以后若想换成别的配置，或换了新 jar，先跑一次覆盖率检查：
 
 ```
 python check.py api.json spider.jar
 ```
 
 输出 `OK: 所有 csp_ 引用 100% 命中` 才安全；列出「缺失类」就说明会重演转圈。
+另外确认 JSON 能正常解析、`sites` 非空，再 push。
 
-## jar 灾备
+## 更新流程
 
-`spider.jar` 是本分支锁定备份：`2,044,180` 字节，md5 `74d2bc9c086c0e87eba3e1b17560a55f`，
-与盒子已缓存的 jar 完全一致。
-
-**配置里的 `spider` 字段刻意保持原 `cnb.cool` 地址不变** —— 该源国内可直连、
-已实测下载成功，贸然改成 GitHub raw 反而可能让盒子下不到 jar、导致 118 个站点全挂。
-
-只有当日后发现作者误换了不配套的 jar 时，才把 `api.json` 的 `spider` 改成：
-
+```bash
+# 1. 修改/替换 api.json（以及需要时的 spider.jar）
+# 2. 本地自检
+python check.py api.json spider.jar
+# 3. 提交并推送（CNB 主用，GitHub 备份）
+git add -A && git commit -m "update config"
+git push cnb main
+git push origin HEAD:xs
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/foxfox123/tv-keep/xs/spider.jar
-```
 
-改完记得重跑 `check.py` 复核覆盖率。
+CNB 推送认证：HTTPS，用户名固定 `cnb`，密码填访问令牌。
 
-## 与 config 分支的区别
+## 注意
 
-- `config` 分支：每日 10:10 自动体检发布的**纯 HTTP API 自包含配置**（25 采集站 +
-  179 频道位），不依赖任何 jar，由 `tools/daily.py` 维护。
-- 本 `xs` 分支：原 xs 体系（jar + 126 个 `csp_` 站点）的修复版，**静态快照，无定时任务**。
-
-两分支互不干扰。若想彻底摆脱 jar 依赖，直接用 `config` 分支的订阅地址更省事。
+- 一个坏 JSON 会让所有指向这个地址的盒子同时失效；push 前务必跑完 `check.py`。
+- GitHub 的 `xs` 分支是同步的备份，内容与 CNB `main` 一致。
+- 与 GitHub `config` 分支（每日 10:10 自动体检发布的纯 HTTP API 配置，25 采集站 +
+  179 频道位，不依赖 jar）互不影响。
