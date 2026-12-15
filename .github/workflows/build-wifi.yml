@@ -16,43 +16,40 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq gcc-aarch64-linux-gnu bc build-essential flex bison libssl-dev libelf-dev
+          mkdir -p $GITHUB_WORKSPACE/out
 
       - name: 拉取 3.14.29 内核源码
         run: |
-          git clone --depth 1 --branch khadas-vim-3.14.y https://github.com/khadas/linux.git kernel
+          git clone --depth 1 --branch khadas-vim-3.14.y https://github.com/khadas/linux.git kernel 2>&1 | tee $GITHUB_WORKSPACE/out/clone.log
           cd kernel
-          echo "kernel: $(grep -E '^(VERSION|PATCHLEVEL|SUBLEVEL)' Makefile | tr '\n' ' ')"
+          echo "kernel: $(grep -E '^(VERSION|PATCHLEVEL|SUBLEVEL)' Makefile | tr '\n' ' ')" | tee -a $GITHUB_WORKSPACE/out/clone.log
 
-      - name: 用盒子的 config 配置内核(详细日志)
+      - name: 用盒子的 config 配置内核
         run: |
-          set -x
           cd kernel
           cp ../wifi-build/box.config .config
-          yes "" | make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- oldconfig 2>&1 | tail -30
-          echo "OLDCONFIG_RC=${PIPESTATUS[1]}"
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- prepare 2>&1 | tail -30
-          echo "PREPARE_RC=${PIPESTATUS[0]}"
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare 2>&1 | tail -40
-          echo "MODPREP_RC=${PIPESTATUS[0]}"
-          echo "=== vermagic ==="
-          cat include/generated/vermagic.h 2>/dev/null || true
+          { yes "" | make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- oldconfig; } 2>&1 | tail -40 | tee $GITHUB_WORKSPACE/out/oldconfig.log
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- prepare 2>&1 | tail -30 | tee $GITHUB_WORKSPACE/out/prepare.log
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare 2>&1 | tail -40 | tee $GITHUB_WORKSPACE/out/modules_prepare.log
+          cat include/generated/vermagic.h 2>/dev/null | tee $GITHUB_WORKSPACE/out/vermagic.txt || true
 
       - name: 配置驱动 Makefile 并编译
         run: |
-          set -x
           cd wifi-build/driver
           sed -i 's/^CONFIG_PLATFORM_I386_PC = y/CONFIG_PLATFORM_I386_PC = n/' Makefile
           sed -i 's/^CONFIG_PLATFORM_AML_S905 = n/CONFIG_PLATFORM_AML_S905 = y/' Makefile
           KDIR=$GITHUB_WORKSPACE/kernel
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KSRC=$KDIR -j4 2>&1 | tail -60
-          echo "BUILD_RC=${PIPESTATUS[0]}"
-          echo "=== 产物 ==="
-          ls -la *.ko 2>/dev/null || true
-          aarch64-linux-gnu-readelf -p .modinfo 8821cu.ko 2>/dev/null | grep -i vermagic || true
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KSRC=$KDIR -j4 > $GITHUB_WORKSPACE/out/build.log 2>&1 || true
+          tail -80 $GITHUB_WORKSPACE/out/build.log
+          echo "=== 所有 ko 文件(全仓库搜索) ===" | tee $GITHUB_WORKSPACE/out/find.log
+          find $GITHUB_WORKSPACE -name "*.ko" 2>&1 | tee -a $GITHUB_WORKSPACE/out/find.log
+          find $GITHUB_WORKSPACE -name "*.ko" -exec cp {} $GITHUB_WORKSPACE/out/ \; 2>/dev/null || true
+          ls -la $GITHUB_WORKSPACE/out/ | tee -a $GITHUB_WORKSPACE/out/find.log
 
-      - name: 上传驱动
+      - name: 上传产物与日志
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rtl8821cu-ko
-          path: wifi-build/driver/*.ko
-          if-no-files-found: error
+          name: wifi-build-result
+          path: out/
+          if-no-files-found: warn
