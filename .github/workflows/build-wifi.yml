@@ -42,8 +42,10 @@ jobs:
           cd wifi-build/driver
           sed -i 's/^CONFIG_PLATFORM_I386_PC = y/CONFIG_PLATFORM_I386_PC = n/' Makefile
           sed -i 's/^CONFIG_PLATFORM_AML_S905 = n/CONFIG_PLATFORM_AML_S905 = y/' Makefile
+          # 老驱动代码与新 GCC 的 -fno-common 不兼容,用 KCFLAGS 全局加 -fcommon
+          sed -i '1i EXTRA_CFLAGS += -fcommon' Makefile
           KDIR=$GITHUB_WORKSPACE/kernel
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KSRC=$KDIR -j4 > $GITHUB_WORKSPACE/out/build.log 2>&1 || true
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-fcommon" KSRC=$KDIR -j4 > $GITHUB_WORKSPACE/out/build.log 2>&1 || true
           tail -80 $GITHUB_WORKSPACE/out/build.log
           echo "=== 所有 ko 文件(全仓库搜索) ===" | tee $GITHUB_WORKSPACE/out/find.log
           find $GITHUB_WORKSPACE -name "*.ko" 2>&1 | tee -a $GITHUB_WORKSPACE/out/find.log
