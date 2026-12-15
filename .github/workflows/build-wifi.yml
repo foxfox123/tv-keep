@@ -46,10 +46,29 @@ jobs:
           sed -i 's/extern __inline int is_multicast_mac_addr/static __inline int is_multicast_mac_addr/' include/ieee80211.h
           sed -i 's/extern __inline int is_broadcast_mac_addr/static __inline int is_broadcast_mac_addr/' include/ieee80211.h
           sed -i 's/extern __inline int is_zero_mac_addr/static __inline int is_zero_mac_addr/' include/ieee80211.h
-          # 直接给驱动的 EXTRA_CFLAGS 追加: -fcommon 消除 COMMON 全局变量, -fgnu89-inline 保留老式 inline 外部定义
-          sed -i '1i EXTRA_CFLAGS += -fcommon -fgnu89-inline' Makefile
+          # -fgnu89-inline 保留老式 inline 外部定义; 不加 -fcommon,内核加载器拒绝 COMMON 符号
+          sed -i '1i EXTRA_CFLAGS += -fgnu89-inline' Makefile
+          # 把无初始化的全局 tentative 定义改成 = 0 (消除 COMMON 符号)
+          python3 - <<'PYEOF'
+          import re, os
+          common = ['GLBtCoexistWifiOnly','fakeBTEfuseContent','BTEfuseContent','bw_8821c',
+                    'central_ch_8821c','fakeBTEfuseContent','maskfileBuffer','rega24_8821c',
+                    'rega28_8821c','regaac_8821c','rtw_ch_switch_offload','rtw_pci_aspm_enable',
+                    'rtw_phy_para_file_path','rtw_rx_ampdu_amsdu','rtw_single_ant_path']
+          for root,_,files in os.walk('.'):
+              for fn in files:
+                  if not fn.endswith('.c'): continue
+                  p=os.path.join(root,fn)
+                  s=open(p,encoding='utf-8',errors='ignore').read()
+                  o=s
+                  for var in set(common):
+                      # 匹配行首类型 + 变量名 + ; (无初始化)
+                      s=re.sub(r'(?m)^(\s*(?:int|u8|u16|u32|char|bool|unsigned\s+\w+)\s+'+re.escape(var)+r'\s*);', r'\1 = 0;', s)
+                  if s!=o: open(p,'w',encoding='utf-8').write(s)
+          print('tentative definitions patched')
+          PYEOF
           KDIR=$GITHUB_WORKSPACE/kernel
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-fcommon -fgnu89-inline" KSRC=$KDIR -j4 > $GITHUB_WORKSPACE/out/build.log 2>&1 || true
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-fgnu89-inline" KSRC=$KDIR -j4 > $GITHUB_WORKSPACE/out/build.log 2>&1 || true
           tail -80 $GITHUB_WORKSPACE/out/build.log
           echo "=== 所有 ko 文件(全仓库搜索) ===" | tee $GITHUB_WORKSPACE/out/find.log
           find $GITHUB_WORKSPACE -name "*.ko" 2>&1 | tee -a $GITHUB_WORKSPACE/out/find.log
