@@ -1,0 +1,11 @@
+=== 所有 ko 文件(全仓库搜索) ===
+total 232
+drwxr-xr-x  2 runner runner   4096 Dec 15 03:13 .
+drwxr-xr-x 12 runner runner   4096 Dec 15 03:12 ..
+-rw-r--r--  1 runner runner 207283 Dec 15 03:13 build.log
+-rw-r--r--  1 runner runner   2323 Dec 15 03:12 clone.log
+-rw-r--r--  1 runner runner     42 Dec 15 03:13 find.log
+-rw-r--r--  1 runner runner    710 Dec 15 03:12 modules_prepare.log
+-rw-r--r--  1 runner runner   2151 Dec 15 03:12 oldconfig.log
+-rw-r--r--  1 runner runner   2474 Dec 15 03:12 prepare.log
+-rw-r--r--  1 runner runner      0 Dec 15 03:12 vermagic.txt
