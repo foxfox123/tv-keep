@@ -80,6 +80,34 @@ git push origin HEAD:xs
 
 CNB 推送认证：HTTPS，用户名固定 `cnb`，密码填访问令牌。
 
+## 首页分类标签（猜你喜欢 / 热门电影 / 热播剧集…）不显示？
+
+这是**应用私有目录缺失文件**，与 `api.json` 无关。豆瓣爬虫的 `Douban.homeContent()`
+会读取 `files/Pizazz/config.json` 里的 `homePage` 来生成首页标签；ewm（5.0.13 分支）
+等新装应用该目录为空，解析抛出 `JSONException: End of input at character 0`，
+首页就只剩一个「主页」按钮、没有分类标签。
+
+修复：把下面内容存为 `config.json`（595 字节），放到
+`/data/data/<应用包名>/files/Pizazz/config.json`，属主改成该应用 uid 后重启应用：
+
+```json
+{"version":"32.0","update":"关闭","danmuColor":"默认","aliQuality":"阿里原画","quarkQuality":"夸克原画","ucQuality":"UC无限","baiduQuality":"百度原画","123Quality":"123无限","panBlock":"","proxyMode":"Go多线程","pansouUrl":"https://so.252035.xyz","panView":"文件夹视图","panOrder":"百度,夸克,UC,迅雷,光鸭,天翼,123,阿里,移动","homePage":"猜你喜欢,热门电影,热播剧集,热门动漫,热播综艺,电影筛选,电视筛选,电影榜单,电视剧榜单","aliThread":"64","quarkThread":"16","ucThread":"自动","baiduThread":"10","xunleiThread":"10"}
+```
+
+adb（root）示例，包名按实际应用替换：
+
+```
+adb shell "su 0 mkdir -p /data/data/com.lxhfans.tvbox0.ewm/files/Pizazz"
+adb push config.json /sdcard/config.json
+adb shell "su 0 cp /sdcard/config.json /data/data/com.lxhfans.tvbox0.ewm/files/Pizazz/config.json"
+adb shell "su 0 chown u0_a58:u0_a58 /data/data/com.lxhfans.tvbox0.ewm/files/Pizazz/config.json"
+adb shell "su 0 chmod 666 /data/data/com.lxhfans.tvbox0.ewm/files/Pizazz/config.json"
+```
+
+说明：5.0.18 / 6.2.5 应用自己通常已带该文件。6.2.5 的首页是「主页 + 首页数据源」
+布局，本身不会把豆瓣九个分类标签排到顶部，但豆瓣热播墙正常；分类标签只在
+5.0.13/5.0.18 这类分支上显示。
+
 ## 注意
 
 - 一个坏 JSON 会让所有指向这个地址的盒子同时失效；push 前务必跑完 `check.py`。
