@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
     steps:
       - name: 检出编译工程
         uses: actions/checkout@v4
@@ -46,10 +48,17 @@ jobs:
           find $GITHUB_WORKSPACE -name "*.ko" -exec cp {} $GITHUB_WORKSPACE/out/ \; 2>/dev/null || true
           ls -la $GITHUB_WORKSPACE/out/ | tee -a $GITHUB_WORKSPACE/out/find.log
 
-      - name: 上传产物与日志
+      - name: 提交日志与产物到仓库
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: wifi-build-result
-          path: out/
-          if-no-files-found: warn
+        run: |
+          cd $GITHUB_WORKSPACE
+          mkdir -p wifi-build/logs
+          cp out/*.log out/*.txt wifi-build/logs/ 2>/dev/null || true
+          find . -maxdepth 3 -name "*.ko" -exec cp {} wifi-build/logs/ \; 2>/dev/null || true
+          git config user.name "tv-keep-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f wifi-build/logs/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: 编译日志与产物 $(date -u +%H%M%S) [skip ci]"
+            git push origin wifi-build
+          fi
