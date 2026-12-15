@@ -1,0 +1,33 @@
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -C /home/runner/work/tv-keep/tv-keep/kernel M=/home/runner/work/tv-keep/tv-keep/wifi-build/driver  modules
+make[1]: Entering directory '/home/runner/work/tv-keep/tv-keep/kernel'
+KBUILD_CFLAGS_MODULE:-DMODULE -mfix-cortex-a53-843419 -mfix-cortex-a53-835769
+
+  WARNING: Symbol version dump /home/runner/work/tv-keep/tv-keep/kernel/Module.symvers
+           is missing; modules will have no dependencies and modversions.
+
+  CC [M]  /home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_cmd.o
+  CC [M]  /home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_security.o
+  CC [M]  /home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_debug.o
+  CC [M]  /home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_io.o
+/home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_cmd.c: In function ‘rtw_joinbss_cmd’:
+/home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_cmd.c:1491:74: warning: taking address of packed member of ‘struct _WLAN_BSSID_EX’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+ 1491 |                                         pnetwork->network.IELength - 12, &psecnetwork->IELength,
+      |                                                                          ^~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_cmd.c:1505:53: warning: taking address of packed member of ‘struct _WLAN_BSSID_EX’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+ 1505 |                         pnetwork->network.IELength, &psecnetwork->IELength);
+      |                                                     ^~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_cmd.c:1510:64: warning: taking address of packed member of ‘struct _WLAN_BSSID_EX’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+ 1510 |         rtw_append_exented_cap(padapter, &psecnetwork->IEs[0], &psecnetwork->IELength);
+      |                                                                ^~~~~~~~~~~~~~~~~~~~~~
+/bin/sh: 1: /home/runner/work/tv-keep/tv-keep/kernel/scripts/recordmcount: not found
+make[2]: *** [scripts/Makefile.build:308: /home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_io.o] Error 127
+make[2]: *** Waiting for unfinished jobs....
+/bin/sh: 1: /home/runner/work/tv-keep/tv-keep/kernel/scripts/recordmcount: not found
+make[2]: *** [scripts/Makefile.build:308: /home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_security.o] Error 127
+/bin/sh: 1: /home/runner/work/tv-keep/tv-keep/kernel/scripts/recordmcount: not found
+make[2]: *** [scripts/Makefile.build:308: /home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_cmd.o] Error 127
+/bin/sh: 1: /home/runner/work/tv-keep/tv-keep/kernel/scripts/recordmcount: not found
+make[2]: *** [scripts/Makefile.build:308: /home/runner/work/tv-keep/tv-keep/wifi-build/driver/core/rtw_debug.o] Error 127
+make[1]: *** [Makefile:1289: _module_/home/runner/work/tv-keep/tv-keep/wifi-build/driver] Error 2
+make[1]: Leaving directory '/home/runner/work/tv-keep/tv-keep/kernel'
+make: *** [Makefile:2184: modules] Error 2
