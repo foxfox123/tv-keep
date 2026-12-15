@@ -23,26 +23,31 @@ jobs:
           cd kernel
           echo "kernel: $(grep -E '^(VERSION|PATCHLEVEL|SUBLEVEL)' Makefile | tr '\n' ' ')"
 
-      - name: 用盒子的 config 配置内核
+      - name: 用盒子的 config 配置内核(详细日志)
         run: |
+          set -x
           cd kernel
           cp ../wifi-build/box.config .config
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- oldconfig < /dev/null
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- prepare
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare
+          yes "" | make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- oldconfig 2>&1 | tail -30
+          echo "OLDCONFIG_RC=${PIPESTATUS[1]}"
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- prepare 2>&1 | tail -30
+          echo "PREPARE_RC=${PIPESTATUS[0]}"
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare 2>&1 | tail -40
+          echo "MODPREP_RC=${PIPESTATUS[0]}"
           echo "=== vermagic ==="
           cat include/generated/vermagic.h 2>/dev/null || true
 
       - name: 配置驱动 Makefile 并编译
         run: |
+          set -x
           cd wifi-build/driver
           sed -i 's/^CONFIG_PLATFORM_I386_PC = y/CONFIG_PLATFORM_I386_PC = n/' Makefile
           sed -i 's/^CONFIG_PLATFORM_AML_S905 = n/CONFIG_PLATFORM_AML_S905 = y/' Makefile
           KDIR=$GITHUB_WORKSPACE/kernel
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KSRC=$KDIR -j4
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KSRC=$KDIR -j4 2>&1 | tail -60
+          echo "BUILD_RC=${PIPESTATUS[0]}"
           echo "=== 产物 ==="
           ls -la *.ko 2>/dev/null || true
-          file *.ko 2>/dev/null || true
           aarch64-linux-gnu-readelf -p .modinfo 8821cu.ko 2>/dev/null | grep -i vermagic || true
 
       - name: 上传驱动
