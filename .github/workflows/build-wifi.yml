@@ -31,8 +31,10 @@ jobs:
           cd kernel
           cp ../wifi-build/box.config .config
           { yes "" | make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- oldconfig; } 2>&1 | tail -40 | tee $GITHUB_WORKSPACE/out/oldconfig.log
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- prepare 2>&1 | tail -30 | tee $GITHUB_WORKSPACE/out/prepare.log
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- prepare 2>&1 | tail -30 | tee -a $GITHUB_WORKSPACE/out/prepare.log
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- scripts/ 2>&1 | tail -30 | tee -a $GITHUB_WORKSPACE/out/prepare.log
           make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare 2>&1 | tail -40 | tee $GITHUB_WORKSPACE/out/modules_prepare.log
+          echo "recordmcount: $(ls -la scripts/recordmcount 2>/dev/null || echo MISSING)"
           cat include/generated/vermagic.h 2>/dev/null | tee $GITHUB_WORKSPACE/out/vermagic.txt || true
 
       - name: 配置驱动 Makefile 并编译
