@@ -1,0 +1,53 @@
+name: build-rtl8811cu
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [wifi-build]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: 检出编译工程
+        uses: actions/checkout@v4
+
+      - name: 安装交叉编译器
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-aarch64-linux-gnu bc build-essential flex bison libssl-dev libelf-dev
+
+      - name: 拉取 3.14.29 内核源码
+        run: |
+          git clone --depth 1 --branch khadas-vim-3.14.y https://github.com/khadas/linux.git kernel
+          cd kernel
+          echo "kernel: $(grep -E '^(VERSION|PATCHLEVEL|SUBLEVEL)' Makefile | tr '\n' ' ')"
+
+      - name: 用盒子的 config 配置内核
+        run: |
+          cd kernel
+          cp ../wifi-build/box.config .config
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- oldconfig < /dev/null
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- prepare
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare
+          echo "=== vermagic ==="
+          cat include/generated/vermagic.h 2>/dev/null || true
+
+      - name: 配置驱动 Makefile 并编译
+        run: |
+          cd wifi-build/driver
+          sed -i 's/^CONFIG_PLATFORM_I386_PC = y/CONFIG_PLATFORM_I386_PC = n/' Makefile
+          sed -i 's/^CONFIG_PLATFORM_AML_S905 = n/CONFIG_PLATFORM_AML_S905 = y/' Makefile
+          KDIR=$GITHUB_WORKSPACE/kernel
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KSRC=$KDIR -j4
+          echo "=== 产物 ==="
+          ls -la *.ko 2>/dev/null || true
+          file *.ko 2>/dev/null || true
+          aarch64-linux-gnu-readelf -p .modinfo 8821cu.ko 2>/dev/null | grep -i vermagic || true
+
+      - name: 上传驱动
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtl8821cu-ko
+          path: wifi-build/driver/*.ko
+          if-no-files-found: error
