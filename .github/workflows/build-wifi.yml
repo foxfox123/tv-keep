@@ -42,8 +42,10 @@ jobs:
           cd wifi-build/driver
           sed -i 's/^CONFIG_PLATFORM_I386_PC = y/CONFIG_PLATFORM_I386_PC = n/' Makefile
           sed -i 's/^CONFIG_PLATFORM_AML_S905 = n/CONFIG_PLATFORM_AML_S905 = y/' Makefile
-          # 老驱动代码与新 GCC 的 -fno-common 不兼容,用 KCFLAGS 全局加 -fcommon
-          sed -i '1i EXTRA_CFLAGS += -fcommon' Makefile
+          # 老驱动用 extern __inline 定义函数,新 GCC 会重复定义,改成 static __inline
+          sed -i 's/extern __inline int is_multicast_mac_addr/static __inline int is_multicast_mac_addr/' include/ieee80211.h
+          sed -i 's/extern __inline int is_broadcast_mac_addr/static __inline int is_broadcast_mac_addr/' include/ieee80211.h
+          sed -i 's/extern __inline int is_zero_mac_addr/static __inline int is_zero_mac_addr/' include/ieee80211.h
           KDIR=$GITHUB_WORKSPACE/kernel
           make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-fcommon" KSRC=$KDIR -j4 > $GITHUB_WORKSPACE/out/build.log 2>&1 || true
           tail -80 $GITHUB_WORKSPACE/out/build.log
