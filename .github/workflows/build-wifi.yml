@@ -46,8 +46,10 @@ jobs:
           sed -i 's/extern __inline int is_multicast_mac_addr/static __inline int is_multicast_mac_addr/' include/ieee80211.h
           sed -i 's/extern __inline int is_broadcast_mac_addr/static __inline int is_broadcast_mac_addr/' include/ieee80211.h
           sed -i 's/extern __inline int is_zero_mac_addr/static __inline int is_zero_mac_addr/' include/ieee80211.h
+          # 直接给驱动的 EXTRA_CFLAGS 追加: -fcommon 消除 COMMON 全局变量, -fgnu89-inline 保留老式 inline 外部定义
+          sed -i '1i EXTRA_CFLAGS += -fcommon -fgnu89-inline' Makefile
           KDIR=$GITHUB_WORKSPACE/kernel
-          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-fcommon" KSRC=$KDIR -j4 > $GITHUB_WORKSPACE/out/build.log 2>&1 || true
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-fcommon -fgnu89-inline" KSRC=$KDIR -j4 > $GITHUB_WORKSPACE/out/build.log 2>&1 || true
           tail -80 $GITHUB_WORKSPACE/out/build.log
           echo "=== 所有 ko 文件(全仓库搜索) ===" | tee $GITHUB_WORKSPACE/out/find.log
           find $GITHUB_WORKSPACE -name "*.ko" 2>&1 | tee -a $GITHUB_WORKSPACE/out/find.log
