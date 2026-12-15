@@ -1,0 +1,13 @@
+=== 所有 ko 文件(全仓库搜索) ===
+/home/runner/work/tv-keep/tv-keep/wifi-build/driver/8821cu.ko
+total 4208
+drwxr-xr-x  2 runner runner    4096 Dec 15 03:29 .
+drwxr-xr-x 12 runner runner    4096 Dec 15 03:28 ..
+-rw-r--r--  1 runner runner 4223472 Dec 15 03:29 8821cu.ko
+-rw-r--r--  1 runner runner   51080 Dec 15 03:29 build.log
+-rw-r--r--  1 runner runner    2603 Dec 15 03:29 clone.log
+-rw-r--r--  1 runner runner     104 Dec 15 03:29 find.log
+-rw-r--r--  1 runner runner     710 Dec 15 03:29 modules_prepare.log
+-rw-r--r--  1 runner runner    2151 Dec 15 03:29 oldconfig.log
+-rw-r--r--  1 runner runner    2474 Dec 15 03:29 prepare.log
+-rw-r--r--  1 runner runner       0 Dec 15 03:29 vermagic.txt
